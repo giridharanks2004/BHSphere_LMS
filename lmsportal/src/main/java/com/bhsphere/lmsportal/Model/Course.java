@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,10 +17,12 @@ import lombok.NoArgsConstructor;
 public class Course {
     @Id
     @GeneratedValue
-    Long id;
-    @NotBlank(message = "title can't be blank")
+    public Long id;
+    @NotBlank
+    @NotNull(message = "title can't be blank")
     String title;
     String description;
-    @NotBlank(message = "type cannot be unassigned")
+    @NotBlank
+    @NotNull(message = "category cannot be unassigned")
     String category;
 }
